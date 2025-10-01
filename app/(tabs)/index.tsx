@@ -1,7 +1,6 @@
 import { Image } from 'expo-image';
 import { Platform, StyleSheet } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -17,26 +16,29 @@ export default function HomeScreen() {
           style={styles.reactLogo}
         />
       }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
+
+      <ThemedView style={[styles.header,styles.headerContainer]}>
+        
+        <ThemedView style={[styles.left,styles.headerContainer]}>
+          <Image
+          source= {require('@/assets/images/free-chevron-down-icon-svg-download-png-2202822.png')}
+          style={styles.iconChevron}
+          />
+          <ThemedText type='defaultSemiBold' darkColor='#FFFFFFF'> José de Tal </ThemedText>
+        </ThemedView>
+        <view>
+          <Image
+          source={require('@/assets/images/Bell-4039_13048.png')}
+          style={styles.iconBell}
+          />
+        </view>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
+      <ThemedView style={styles.featuredContainer}>
+        <table>
+           
+        </table>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
+      <ThemedView style={styles.A}>
         <Link href="/modal">
           <Link.Trigger>
             <ThemedText type="subtitle">Step 2: Explore</ThemedText>
@@ -64,7 +66,7 @@ export default function HomeScreen() {
           {`Tap the Explore tab to learn more about what's included in this starter app.`}
         </ThemedText>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
+      <ThemedView style={styles.A}>
         <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
         <ThemedText>
           {`When you're ready, run `}
@@ -79,14 +81,46 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  buttonContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 8
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  featuredContainer: {
+    
+    alignSelf: 'center',
+    height:180,
+    width: "100%",
+    backgroundColor: '#c0c0c0ff'
+  },
+  header: {
+    height: 100,
+    borderColor: '#02F7FF',
+    borderBottomWidth: 5,
+    width: "100%"
+  },
+  headerContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    backgroundColor: '#A4A4A4',
+    
+  },
+  left: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  iconChevron: {
+    height: 48,
+    width: 48,
+  },
+  iconBell:{
+    height: 48,
+    width: 48,
+    right: 0  // distância da borda direita
   },
   reactLogo: {
     height: 178,
@@ -95,4 +129,8 @@ const styles = StyleSheet.create({
     left: 0,
     position: 'absolute',
   },
+  A: {
+
+  }
+  
 });
